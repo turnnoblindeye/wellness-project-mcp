@@ -4389,7 +4389,7 @@
   },
   {
     "name": "list_goals",
-    "description": "Show or analyze the user's goals: active/paused formal goals, completed/historical formal goals, current standard targets.\nuse: user asks what goals they have, or to review/analyze them.\ninclude_capabilities=true: ONLY when the user asks what kinds of goals Wellness Project supports; appends the full, large catalog of goal types and inputs.\nnever: call this just to get an ID before create_goal or update_goal; they resolve current goals themselves.",
+    "description": "Show or analyze the user's goals: active/paused formal goals, completed/historical formal goals, current standard targets.\nuse: user asks what goals they have, or to review/analyze them.\nUnits: neutral weight and distance fields use weight_unit and distance_unit.\ninclude_capabilities=true: ONLY when the user asks what kinds of goals Wellness Project supports; appends the full, large catalog of goal types and inputs.\nnever: call this just to get an ID before create_goal or update_goal; they resolve current goals themselves.",
     "annotations": {
       "title": "List goals",
       "readOnlyHint": true,
@@ -4421,7 +4421,7 @@
   },
   {
     "name": "create_goal",
-    "description": "UNIT INPUTS:\nvalue: pass the user's number unconverted; tool converts once before storage.\nalternate_unit: set the field's matching input_* companion; canonical_unit: omit companion.\nprecedence: overrides instructions to convert manually.\n\nCreate a Wellness Project goal or standard target.\ncall: directly when the user wants to establish a goal; no schema discovery, no list_goals first.\nbehavior: loads current goals itself; reports what a standard target changed from; refuses to stack a second goal on one already covering the same thing and names that goal's ID for update_goal.\ninfer: goal_type and inputs from the request.\n\nINPUTS BY goal_type (* = required, ^ = set at create, not editable later):\nweight_loss: goal_mode^, start_weight_lb*^, target_weight_lb, weeks, target_date\nstrength: exercise_name*^, start_1rm_lb*^, target_1rm_lb*\nconsistency: metric*^, target_per_week*, target_hours, week_window\nbody_comp: metric*^, start_value*^, target_value*, weeks, target_date\nrace: target_distance_mi*, target_time_sec*, race_date*\nn1_experiment: supplement_id, new_name, new_brand, new_dose_amount, new_dose_unit, baseline_direction, intervention_days\nstandard targets (every other goal_type): target_value, or target_value_lb per WEIGHT INPUTS.\n\nWEIGHT INPUTS: body_weight_target_lb -> target_value_lb. body_comp metric lean_mass_lb -> start_value_lb + target_value_lb. Both are unit-aware: in-app calls use the preferred unit, external calls pounds unless input_weight_unit is set. Legacy generic fields for these weight goals stay canonical pounds. Other standard targets use target_value; body-fat values stay percentages.",
+    "description": "UNIT INPUTS:\nvalue: pass the user's number unconverted; tool converts once before storage.\nalternate_unit: set the field's matching input_* companion; canonical_unit: omit companion.\nprecedence: overrides instructions to convert manually.\n\nCreate a Wellness Project goal or standard target.\ncall: directly when the user wants to establish a goal; no schema discovery, no list_goals first.\nbehavior: loads current goals itself; reports what a standard target changed from; refuses to stack a second goal on one already covering the same thing and names that goal's ID for update_goal.\ninfer: goal_type and inputs from the request.\n\nINPUTS BY goal_type (* = required, ^ = set at create, not editable later):\nweight_loss: goal_mode^, start_weight_lb*^, target_weight_lb, weeks, target_date\nstrength: exercise_name*^, start_1rm_lb*^, target_1rm_lb*\nconsistency: metric*^, target_per_week*, target_hours, week_window\nbody_comp: metric*^, start_value*^, target_value*, weeks, target_date\nrace: target_distance_mi*, target_time_sec*, race_date*\nn1_experiment: supplement_id, new_name, new_brand, new_dose_amount, new_dose_unit, baseline_direction, intervention_days\nstandard targets (every other goal_type): target_value, or target_value_lb per WEIGHT INPUTS.\n\nMEASUREMENTS: prefer start_weight/target_weight, start_1rm/target_1rm, start_lean_mass/target_lean_mass (body_comp metric lean_mass_lb), or target_distance (race/daily distance). Set weight_unit or distance_unit when different from the user's preference. Use target_weight for body_weight_target_lb. Legacy fields retain their existing unit rules; do not mix aliases.\nWEIGHT INPUTS: body_weight_target_lb -> target_value_lb. body_comp metric lean_mass_lb -> start_value_lb + target_value_lb. Both are unit-aware: in-app calls use the preferred unit, external calls pounds unless input_weight_unit is set. Legacy generic fields for these weight goals stay canonical pounds. Other standard targets use target_value; body-fat values stay percentages.",
     "annotations": {
       "title": "Create goal",
       "readOnlyHint": false,
@@ -4624,6 +4624,50 @@
           "type": "number",
           "description": "Weight goal target. See WEIGHT INPUTS. lb, or kg via input_weight_unit."
         },
+        "start_weight": {
+          "type": "number",
+          "description": "Starting body weight (create only)."
+        },
+        "target_weight": {
+          "type": "number",
+          "description": "Target body weight."
+        },
+        "start_1rm": {
+          "type": "number",
+          "description": "Starting estimated 1RM (create only)."
+        },
+        "target_1rm": {
+          "type": "number",
+          "description": "Target 1RM."
+        },
+        "start_lean_mass": {
+          "type": "number",
+          "description": "Starting lean mass (create only)."
+        },
+        "target_lean_mass": {
+          "type": "number",
+          "description": "Target lean mass."
+        },
+        "target_distance": {
+          "type": "number",
+          "description": "Race or daily distance target."
+        },
+        "weight_unit": {
+          "type": "string",
+          "enum": [
+            "lb",
+            "kg"
+          ],
+          "description": "Unit for neutral weight fields; defaults to your preference."
+        },
+        "distance_unit": {
+          "type": "string",
+          "enum": [
+            "mi",
+            "km"
+          ],
+          "description": "Unit for target_distance; defaults to your preference."
+        },
         "input_weight_unit": {
           "type": "string",
           "enum": [
@@ -4660,7 +4704,7 @@
   },
   {
     "name": "update_goal",
-    "description": "UNIT INPUTS:\nvalue: pass the user's number unconverted; tool converts once before storage.\nalternate_unit: set the field's matching input_* companion; canonical_unit: omit companion.\nprecedence: overrides instructions to convert manually.\n\nChange, complete, pause, stop/end, reopen, or delete an existing goal.\ncall: directly for ordinary goal changes. The tool loads current goals and resolves a unique goal from goal_id or a natural-language goal_ref; do NOT call list_goals first just to find an ID.\nedit: only the fields to change. complete/pause/end/reopen/delete: no edit fields.\ngoal_ref genuinely matching multiple goals -> candidates returned, nothing changed.\nlifecycle: formal goal end/delete follows the Goals UI cancel lifecycle; standard-target end/pause turns the target off, delete removes it.\n\nEDITABLE INPUTS BY goal type:\nweight_loss: target_weight_lb, weeks, target_date\nstrength: target_1rm_lb\nconsistency: target_per_week, target_hours, week_window\nbody_comp: target_value, weeks, target_date\nrace: target_distance_mi, target_time_sec, race_date\nn1_experiment: not editable; end or delete it and create a new one\nnutrition: metric, target_value\nstandard targets: target_value, or target_value_lb per WEIGHT INPUTS.\n\nWEIGHT INPUTS: body_weight_target_lb standard target or body_comp metric lean_mass_lb -> edit with target_value_lb, unit-aware: in-app calls use the preferred unit, external calls pounds unless input_weight_unit is set. Legacy generic target_value stays canonical pounds.",
+    "description": "UNIT INPUTS:\nvalue: pass the user's number unconverted; tool converts once before storage.\nalternate_unit: set the field's matching input_* companion; canonical_unit: omit companion.\nprecedence: overrides instructions to convert manually.\n\nChange, complete, pause, stop/end, reopen, or delete an existing goal.\ncall: directly for ordinary goal changes. The tool loads current goals and resolves a unique goal from goal_id or a natural-language goal_ref; do NOT call list_goals first just to find an ID.\nedit: only the fields to change. complete/pause/end/reopen/delete: no edit fields.\ngoal_ref genuinely matching multiple goals -> candidates returned, nothing changed.\nlifecycle: formal goal end/delete follows the Goals UI cancel lifecycle; standard-target end/pause turns the target off, delete removes it.\n\nEDITABLE INPUTS BY goal type:\nweight_loss: target_weight_lb, weeks, target_date\nstrength: target_1rm_lb\nconsistency: target_per_week, target_hours, week_window\nbody_comp: target_value, weeks, target_date\nrace: target_distance_mi, target_time_sec, race_date\nn1_experiment: not editable; end or delete it and create a new one\nnutrition: metric, target_value\nstandard targets: target_value, or target_value_lb per WEIGHT INPUTS.\n\nMEASUREMENTS: prefer target_weight, target_1rm, target_lean_mass or target_distance. Set weight_unit or distance_unit when different from the user's preference. Legacy fields retain their existing unit rules; do not mix aliases.\nWEIGHT INPUTS: body_weight_target_lb standard target or body_comp metric lean_mass_lb -> edit with target_value_lb, unit-aware: in-app calls use the preferred unit, external calls pounds unless input_weight_unit is set. Legacy generic target_value stays canonical pounds.",
     "annotations": {
       "title": "Update goal",
       "readOnlyHint": false,
@@ -4858,6 +4902,50 @@
         "target_value_lb": {
           "type": "number",
           "description": "Weight goal target. See WEIGHT INPUTS. lb, or kg via input_weight_unit."
+        },
+        "start_weight": {
+          "type": "number",
+          "description": "Starting body weight (create only)."
+        },
+        "target_weight": {
+          "type": "number",
+          "description": "Target body weight."
+        },
+        "start_1rm": {
+          "type": "number",
+          "description": "Starting estimated 1RM (create only)."
+        },
+        "target_1rm": {
+          "type": "number",
+          "description": "Target 1RM."
+        },
+        "start_lean_mass": {
+          "type": "number",
+          "description": "Starting lean mass (create only)."
+        },
+        "target_lean_mass": {
+          "type": "number",
+          "description": "Target lean mass."
+        },
+        "target_distance": {
+          "type": "number",
+          "description": "Race or daily distance target."
+        },
+        "weight_unit": {
+          "type": "string",
+          "enum": [
+            "lb",
+            "kg"
+          ],
+          "description": "Unit for neutral weight fields; defaults to your preference."
+        },
+        "distance_unit": {
+          "type": "string",
+          "enum": [
+            "mi",
+            "km"
+          ],
+          "description": "Unit for target_distance; defaults to your preference."
         },
         "input_weight_unit": {
           "type": "string",
