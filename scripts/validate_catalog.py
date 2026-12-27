@@ -39,9 +39,13 @@ def main() -> int:
     try:
         catalog = load_json(CATALOG)
         server = load_json(SERVER)
+        package = load_json(ROOT / "package.json")
     except ValueError as exc:
         print(f"ERROR: {exc}")
         return 1
+
+    if server.get("version") != package.get("version"):
+        errors.append("server.json and package.json must have the same release version")
 
     if not isinstance(catalog, list) or not catalog:
         errors.append("catalog/tools.json must be a non-empty JSON array")
@@ -142,8 +146,12 @@ def main() -> int:
                     f"server.json description states {count} tools but catalog/tools.json contains {tool_count}"
                 )
 
-    documented_rows = re.findall(r"^\| `([^`]+)` \| (read|write) \|", tools_text, flags=re.MULTILINE)
-    documented_names = [name for name, _kind in documented_rows]
+    documented_rows = re.findall(
+        r"^\| `([^`]+)` \| (read|write) \| [^|]+ \| `([^`]+)` \| ([^|]+) \|$",
+        tools_text,
+        flags=re.MULTILINE,
+    )
+    documented_names = [row[0] for row in documented_rows]
 
     if len(documented_names) != tool_count:
         errors.append(
@@ -158,10 +166,17 @@ def main() -> int:
         errors.append(f"TOOLS.md has unknown tools: {', '.join(extra_in_docs)}")
 
     by_name = {tool.get("name"): tool for tool in catalog if isinstance(tool, dict) and isinstance(tool.get("name"), str)}
-    for name, kind in documented_rows:
+    for name, kind, selector, values in documented_rows:
         tool = by_name.get(name)
         if not tool:
             continue
+        schema = tool.get("inputSchema")
+        if isinstance(schema, dict):
+            choices = schema.get("properties", {}).get(selector, {}).get("enum")
+            if selector not in schema.get("required", []) or not choices:
+                errors.append(f"TOOLS.md has an invalid selector for {name}: {selector}")
+            elif sorted(re.findall(r"`([^`]+)`", values)) != sorted(choices):
+                errors.append(f"TOOLS.md choices for {name}.{selector} differ from the catalog")
         annotations = tool.get("annotations")
         if not isinstance(annotations, dict) or not isinstance(annotations.get("readOnlyHint"), bool):
             continue

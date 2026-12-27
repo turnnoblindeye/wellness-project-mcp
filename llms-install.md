@@ -5,28 +5,26 @@ this server on a user's behalf.
 
 ## What this is
 
-Wellness Project is a **hosted remote MCP server**. There is nothing to clone,
-build, install, or run. This repository is documentation and a generated tool
-catalog only. It contains no server implementation.
+Wellness Project is a **hosted remote MCP server**. Add the remote URL to the
+client or install the matching client plugin. The hosted service handles all
+data access.
 
 - Endpoint: `https://wellnessproject.ai/api/mcp`
 - Transport: Streamable HTTP
 - Auth: OAuth 2.1 with Dynamic Client Registration
 - Official MCP Registry name: `ai.wellnessproject/wellness-project`
 
-Do not set this up as a local `stdio` server. The `server.mjs` and `package.json`
-at the repository root are a Glama build adapter, not the way users connect: the
-adapter serves the static tool catalog and cannot run tools. Running `npm start`
-will produce a server that cannot answer a single real query. Configure the remote endpoint instead.
+The local `server.mjs` adapter serves a static catalog for Glama. It cannot
+authorize a user or run tools.
 
 ## Prerequisite
 
-The user needs a Wellness Project account at https://wellnessproject.ai. Health
-sources are connected in the app under **Settings → Devices**. The MCP server
+The user needs a [Wellness Project account](https://wellnessproject.ai). Health
+sources are connected in the app under **Settings → Devices & Integrations**. The MCP server
 returns that account's own data, so a brand new account with nothing synced will
 return empty results rather than an error.
 
-## Setup: Cline
+## Cline
 
 Add it as a remote server. Either use the UI (**MCP Servers → Remote Servers**,
 name it `wellness-project`, URL `https://wellnessproject.ai/api/mcp`), or write
@@ -51,10 +49,11 @@ legacy SSE transport.
 Do not invent `command`, `args`, or `env` entries. Do not add an `Authorization`
 header or ask the user for an API key. Authentication is browser-based OAuth.
 
-## Setup: other MCP clients
+## Other MCP clients
 
-Any client that supports remote Streamable HTTP MCP servers uses the same URL.
-For a generic JSON config:
+Use the [Cursor configuration](./mcp.json) for Cursor. For Gemini CLI, follow
+the [extension setup](./README.md#gemini-cli). For clients that accept an HTTP
+server in `mcpServers`, merge the following entry into the existing configuration.
 
 ```json
 {
@@ -67,7 +66,7 @@ For a generic JSON config:
 }
 ```
 
-Claude Code can instead install the bundled plugin:
+For Claude Code, install the bundled plugin with these commands.
 
 ```
 /plugin marketplace add turnnoblindeye/wellness-project-mcp
@@ -77,28 +76,24 @@ Claude Code can instead install the bundled plugin:
 ## Authorizing
 
 After the server is registered, the client starts an OAuth 2.1 flow and the user
-signs in to Wellness Project in a browser. The client registers itself
-dynamically, so there is no client ID or client secret to enter anywhere.
+signs in to Wellness Project in a browser. Clients that support dynamic
+registration obtain their own client credentials.
 
 An agent cannot complete this step alone. Hand it to the user, wait for them to
 confirm they authorized, then continue.
 
 ## Verifying the install
 
-Ask the client to list tools. A working connection advertises the public tool
-catalog documented in [TOOLS.md](./TOOLS.md), including `list_workouts`,
-`list_sleep`, `list_meals`, and the `show_*` widget tools.
+Check `tools/list` first. The public endpoint offers [16 grouped tools](./TOOLS.md).
+If the user wants a sample call, use `get_app_guide` with
+`{"view":"guide","topic":"wearables"}` to verify access without reading health records.
 
-A quick end-to-end check: ask "show my health overview". That calls
-`show_health_overview`, which renders an interactive widget in clients that
-support the MCP Apps UI extension and returns structured data elsewhere.
+For a health overview, use `show_chart` with `{"chart":"health_overview"}`.
+Compatible MCP Apps clients display an interactive card.
 
 ## Troubleshooting
 
-- **405 or a transport error on connect**: the client is using SSE. Set the
-  transport type to Streamable HTTP explicitly.
-- **401 or repeated auth prompts**: the OAuth grant was not completed or was
-  revoked. Re-run the client's authorize step.
-- **Tools list is empty**: the connection is not authorized yet.
-- **Tools return no data**: the account is authenticated but has nothing logged
-  or synced yet. Connect a source in the app under **Settings → Devices**.
+- **Transport error** Use Streamable HTTP for the hosted URL.
+- **401 or repeated authorization prompts** Reconnect and approve the OAuth request in a browser.
+- **Missing or outdated tools** Refresh the tool list or restart the client after connecting. A published plugin may expose a smaller selection.
+- **No records** Check the date range and the connected sources in **Settings → Devices & Integrations**.

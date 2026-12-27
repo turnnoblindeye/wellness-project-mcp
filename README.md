@@ -4,58 +4,49 @@
 
 # Wellness Project MCP
 
-[![MCP Marketplace](https://img.shields.io/badge/MCP%20Marketplace-Indexed-blueviolet)](https://getlulu.dev/mcps)
-[![MCPVault: claimed](https://mcpvault.io/badge/wellness-project-mcp.svg)](https://mcpvault.io/servers/wellness-project-mcp/health?utm_source=external_badge&utm_medium=referral&utm_campaign=mcp_health_report)
 [![MCP status](https://mcpi.app/servers/wellness-project/badge.svg)](https://mcpi.app/servers/wellness-project)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/wellnessproject-ai)
 [![Wellness Project MCP server — quality and maintenance score on Glama](https://glama.ai/mcp/servers/turnnoblindeye/wellness-project-mcp/badges/score.svg)](https://glama.ai/mcp/servers/turnnoblindeye/wellness-project-mcp)
 
-**Bring connected health and fitness data into Claude, ChatGPT, Gemini Spark, Gemini CLI, Grok, Mistral, and other MCP clients.** Wellness Project is a hosted Model Context Protocol server. Your devices and logs sync into one account, and supported assistants can read or update workouts, nutrition, sleep, recovery, body metrics, goals, labs, wellbeing, and more in plain English.
+Connect your health and fitness data to [Claude](https://claude.ai/directory/wellness-project), [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6aebdbed2be081919e1abe9d0542f184), Gemini and other AI assistants. Wellness Project brings your synced records and manual logs together so you can ask questions, see trends and update your tracker in a conversation.
 
-This repository is the public documentation and catalog for the hosted server. It is not a self-hosted backend and contains no private server implementation.
+**Hosted server** · `https://wellnessproject.ai/api/mcp` · Streamable HTTP · OAuth 2.1 with dynamic client registration
 
-- App: https://wellnessproject.ai
-- MCP endpoint: `https://wellnessproject.ai/api/mcp`
-- **85 advertised public tools** generated from the production tool registry
-- **15 active interactive widgets** for compatible MCP Apps UI clients
-- OAuth 2.1 authentication with Dynamic Client Registration
-
----
+[16 public tools](./TOOLS.md) · [JSON schemas](./catalog/tools.json) · [Setup for agents](./llms-install.md) · [Server card](https://wellnessproject.ai/api/mcp/server-card)
 
 ## What you can ask
 
-Once connected, ask naturally and the assistant can call the matching Wellness Project tool:
+- “How much sleep did I get the night before each of my last five runs?”
+- “Show my bench press progress over the last 90 days.”
+- “Log a turkey sandwich and an apple for lunch.”
+- “How much protein have I averaged on training days this month?”
+- “Show me yesterday’s meals. I need to correct a portion.”
 
-- "How did my training look this week?"
-- "Show my sleep for the last month."
-- "How is my bench progressing?"
-- "Log today's lunch: chicken burrito bowl, about 700 calories."
-- "What was my resting heart rate trend vs my HRV this quarter?"
-- "How am I doing against my goals?"
-- "Log 16 ounces of water."
+## Connect your account
 
-Read tools return your logged and synced health data. Write tools add, update, or delete entries when you ask. Widget tools can render structured interactive views instead of a wall of numbers.
+Create a [Wellness Project account](https://wellnessproject.ai). To import existing data, open **Settings → Devices & Integrations** and connect a source. You can also start by logging meals or workouts without a device.
 
-## Connect Wellness Project to an MCP client
+| Assistant | How to connect |
+|---|---|
+| Claude | Open [Wellness Project in the Connector Directory](https://claude.ai/directory/wellness-project), choose **Connect** and authorize your account. |
+| ChatGPT | Open [Wellness Project in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6aebdbed2be081919e1abe9d0542f184), connect and sign in. The plugin’s tool list has **14 entries**. |
 
-First create an account at https://wellnessproject.ai and connect the health sources you want under **Settings → Devices**. Every client below uses the same hosted endpoint:
+The public catalog describes the general MCP endpoint. The ChatGPT plugin adds `list_daily_steps_and_activity` and omits `get_app_guide`, `manage_profile` and `manage_supplement`. Check your client’s tool list for available actions and charts.
 
-`https://wellnessproject.ai/api/mcp`
+### Custom connections
 
-Authentication is handled by OAuth. Personal API keys are not part of the current public connection flow.
+If your client supports remote MCP, enter `https://wellnessproject.ai/api/mcp` and approve the permissions in your browser. Clients that register automatically can leave the client ID and secret blank. Access to custom connections depends on the client, account and workspace settings.
 
-### Claude
-
-1. Open Claude on the web.
-2. Go to **Customize → Connectors → Add custom connector**.
-3. Paste `https://wellnessproject.ai/api/mcp`.
-4. Leave Client ID and Client Secret blank if Claude shows those fields. Claude can register itself dynamically.
-5. Sign in to Wellness Project and authorize the connection.
+- **Gemini Apps** On [Gemini web](https://gemini.google.com), open **Settings → Connected Apps → Custom apps** and add the server URL. If necessary, open **Personal Intelligence** first. See [Google's eligibility and setup instructions](https://support.google.com/gemini/answer/17209137).
+- **Grok** Open [Connectors](https://grok.com/connectors) and choose **New Connector → Custom**.
+- **Mistral Le Chat** Under **Intelligence → Connectors**, choose **Add Connector → Custom MCP Connector**. You may need workspace admin permissions.
+- **Cursor** Merge the [server entry](./mcp.json) into your project's `.cursor/mcp.json` or your personal `~/.cursor/mcp.json`. Keep any existing servers.
+- **Claude** For manual setup, choose **Customize → Connectors → Add custom connector**.
+- **ChatGPT** For a custom connection, follow [OpenAI's developer mode guide](https://help.openai.com/en/articles/12584461). For ordinary use, start with the published plugin above.
 
 ### Claude Code
 
-Claude Code installs Wellness Project as a plugin. The plugin carries nothing but
-this server's configuration and a setup skill.
+Install the plugin to add the hosted server and a guided setup skill.
 
 ```
 /plugin marketplace add turnnoblindeye/wellness-project-mcp
@@ -68,7 +59,7 @@ There is no client ID, client secret, or API key to enter. Run
 
 ### Gemini CLI
 
-Wellness Project is listed in the [official Gemini CLI Extensions Gallery](https://geminicli.com/extensions/). Install the extension from this public repository:
+Wellness Project is listed in the [official Gemini CLI Extensions Gallery](https://geminicli.com/extensions/?name=turnnoblindeyewellness-project-mcp). Install the extension from this public repository.
 
 ```bash
 gemini extensions install https://github.com/turnnoblindeye/wellness-project-mcp
@@ -88,7 +79,7 @@ installed, or run locally.
 3. Paste `https://wellnessproject.ai/api/mcp` as the server URL and add it.
 4. Complete the Wellness Project OAuth flow when Cline opens it in your browser.
 
-To edit `cline_mcp_settings.json` directly instead:
+You can also merge this entry into `cline_mcp_settings.json`.
 
 ```json
 {
@@ -104,149 +95,47 @@ To edit `cline_mcp_settings.json` directly instead:
 ```
 
 Set `"type": "streamableHttp"` explicitly. Cline falls back to the legacy SSE
-transport when the type is omitted. There is no client ID, client secret, or API
-key to enter. [llms-install.md](./llms-install.md) has the same steps written for
-an agent doing the setup.
-
-### ChatGPT
-
-ChatGPT custom MCP apps use developer mode. Current OpenAI availability is plan-dependent: full MCP support including write/modify actions is available in beta for Business, Enterprise, and Edu, while Pro can connect MCPs with read/fetch permissions in developer mode.
-
-1. Enable developer mode for your account or workspace as permitted by your ChatGPT plan.
-2. Create a custom MCP app from ChatGPT's Apps settings.
-3. Use `https://wellnessproject.ai/api/mcp` as the remote MCP server.
-4. Complete the Wellness Project OAuth flow.
-
-OpenAI's current setup and plan details: https://help.openai.com/en/articles/12584461
-
-### Gemini Spark
-
-Custom MCP apps require Gemini Spark access and are added from the Gemini web app.
-
-1. Go to https://gemini.google.com.
-2. Open **Settings & help → Connected Apps**. If needed, open **Personal Intelligence → Connected Apps** first.
-3. Under **Custom apps for Spark**, choose **Add a custom app**.
-4. Enter `https://wellnessproject.ai/api/mcp` and click **Next**.
-5. Complete the Wellness Project OAuth flow.
-
-Google's current eligibility and availability rules: https://support.google.com/gemini/answer/17209137
-
-### Grok
-
-1. Go to https://grok.com/connectors and choose **New Connector → Custom**.
-2. Paste `https://wellnessproject.ai/api/mcp`.
-3. Leave Client ID and Client Secret blank if those fields appear.
-4. Complete the Wellness Project OAuth flow.
-
-Grok connector availability may depend on your Grok plan.
-
-### Mistral Le Chat
-
-1. In Le Chat, open **Intelligence → Connectors → Add Connector → Custom MCP Connector**.
-2. Paste `https://wellnessproject.ai/api/mcp`.
-3. Leave Client ID and Client Secret blank if those fields appear.
-4. Complete the Wellness Project OAuth flow.
-
-Workspace permissions may require an owner or admin to add a connector.
-
-## Demo
-
-A short screen recording of the Wellness Project connector running inside ChatGPT:
-
-**[Watch the demo](https://github.com/turnnoblindeye/wellness-project-mcp/releases/download/v1.2.1/chatgpt-connector-demo.mp4)**
-
-## Interactive widgets
-
-Fifteen active tools render interactive views through the MCP Apps UI extension in compatible clients:
-
-| Ask | Widget tool |
-|---|---|
-| "Give me a health overview" | `show_health_overview` |
-| "How did my Fit Score look?" | `show_week_fit_score` |
-| "Show my workouts" | `show_week_workouts` |
-| "Show that workout" | `show_workout` |
-| "Show my macros" | `show_week_macros` |
-| "Show my meal diary" | `show_meal_diary` |
-| "How's my sleep trending?" | `show_week_sleep` |
-| "Show last night's sleep" | `show_sleep_detail` |
-| "Steps this week?" | `show_week_steps` |
-| "My weight trend" | `show_body_weight` |
-| "Show my body composition" | `show_body_composition` |
-| "Recovery trend" | `show_recovery` |
-| "How's my running?" | `show_runs` |
-| "How's my bench progressing?" | `show_exercise_progression` |
-| "Show my wellbeing" | `show_wellbeing` |
-
-Many trend widgets support multiple time ranges; detail widgets use the date or record relevant to the request.
+transport when the type is omitted. See [llms-install.md](./llms-install.md)
+for setup and verification steps for agents.
 
 ## Tool catalog
 
-The complete production-generated list of **85 advertised public tools**, grouped by domain, is in **[TOOLS.md](./TOOLS.md)**. The machine-readable descriptions, annotations, and JSON Schemas are in **[catalog/tools.json](./catalog/tools.json)**.
+The public server groups related actions under **16 tools**. For example, `get_training` with `view: "workouts"` lists sessions, while `view: "runs"` returns runs. The [tool reference](./TOOLS.md) lists each selector and its values. The [JSON catalog](./catalog/tools.json) includes the descriptions, input and output schemas, and annotations returned by `tools/list`.
 
-Both files are generated from the same production tool registry used by `tools/list`. Admin-only tools and retired tools that remain callable only for older cached clients are not advertised in this catalog.
+If your client still shows separate tools for individual actions, refresh the connection or restart the client. For new integrations, use the names returned by `tools/list`.
 
-Do not edit the generated catalog by hand.
+### Charts and cards
 
-## Data sources and integrations
+The `show_chart` tool provides 15 views through the `chart` argument. Clients that support MCP Apps can display them inline.
 
-Wellness Project combines native mobile health stores, direct integrations, relay sources, and manual/chat logging.
-
-| Source | Current support |
+| Ask | Arguments for `show_chart` |
 |---|---|
-| Apple Health | Native iOS health and fitness sync |
-| Google Health Connect | Native Android health and fitness sync |
-| Fitbit / Google Health | Activity, sleep, heart, workout, body, and nutrition data when available |
-| Oura | Sleep, readiness/recovery, heart, and activity data |
-| Withings | Body, sleep, activity, heart, blood pressure, and other supported health data |
-| Wyze | Supported Wyze health data |
-| Hevy | Strength workout history via direct integration |
-| Ultrahuman | Ring data and supported metabolic/CGM data |
-| Liftosaur | Strength workout history via direct integration |
-| Polar | Activity, sleep, recovery, heart, and training data |
-| WHOOP | Direct integration is rolling out behind availability gating |
-| Manual / chat | Workouts, meals, hydration, body metrics, labs, injuries, supplements, goals, wellbeing, and more |
+| “Show my health overview.” | `{"chart":"health_overview"}` |
+| “How has my sleep changed over 30 days?” | `{"chart":"sleep_trend","range":"30d"}` |
+| “Show my latest workout.” | `{"chart":"workout_card"}` |
+| “Show today's meals.” | `{"chart":"meal_diary"}` |
 
-Garmin, Samsung Health, Amazfit/Zepp, Coros, Wahoo, Strava, Peloton, smart scales, and other compatible sources can also reach Wellness Project through Apple Health or Health Connect when those services write the relevant data there.
+See [all chart names and supported ranges](./TOOLS.md#charts-and-cards) or [watch an earlier ChatGPT demo](https://github.com/turnnoblindeye/wellness-project-mcp/releases/download/v1.2.1/chatgpt-connector-demo.mp4).
 
-## Pricing and status
+## Data sources
 
-Pricing below reflects the current production configuration as of September 7, 2026. Local app-store pricing may vary.
+- **Mobile health stores** include Apple Health on iOS and Health Connect on Android. Samsung Health can share data through Health Connect.
+- **Wearables and scales** include Fitbit, Oura, Garmin, WHOOP, Withings, Polar, Suunto, Wahoo, COROS, Ultrahuman, Amazfit, Huawei Health and Wyze.
+- **Training and nutrition apps** include Hevy, Liftosaur, Lyfta, Gravl, Intervals.icu, Cronometer, MacrosFirst, Foodnoms and FatSecret.
 
-| Plan | Price | Status |
-|---|---:|---|
-| Free Basic | $0 | Logging and editing remain free; starting October 15, 2026, Free includes 3 analysis questions per day |
-| Founder Pro monthly | $4.99/month | Founder pricing through October 15, 2026 |
-| Founder Pro annual | $39.99/year | Founder pricing through October 15, 2026 |
-| Founder Lifetime | $199 one-time | Limited founder option, sunsetting |
-| Pro monthly | $9.99/month | Standard pricing |
-| Pro annual | $99.99/year | Standard pricing |
+First-time Garmin connections require Pro or a waitlist invitation. Available metrics, sync history and subscription requirements vary by provider. See [supported integrations](https://wellnessproject.ai/works-with) for details.
 
-## Privacy and auth
+## Plans and privacy
 
-- The public MCP endpoint uses OAuth 2.1; supported clients can register dynamically.
-- Every MCP request is scoped to the authenticated Wellness Project account.
-- Row-level security protects user-owned records in the data layer.
-- Connector access can be revoked without self-hosting or rotating a long-lived personal API key.
+Free Basic includes logging, editing and three analysis interactions per day. See [current plans and prices](https://wellnessproject.ai/pricing) for Pro features and offers.
 
-Wellness Project is informational software, not a medical product.
+Each connection needs your permission. Tools work within the signed-in account. You can revoke access in Wellness Project settings. Review your assistant's data policies before connecting health records. Wellness Project provides information for personal tracking and does not diagnose or treat medical conditions.
 
-## FAQ
+[Privacy policy](https://wellnessproject.ai/privacy) · [Terms](https://wellnessproject.ai/terms) · [Support](https://wellnessproject.ai/support)
 
-### Do I have to self-host anything?
+## What's in this repository?
 
-No. `https://wellnessproject.ai/api/mcp` is the hosted production server. This GitHub repository publishes documentation and schemas only.
-
-### Does the same endpoint work across AI assistants?
-
-Yes. Claude, eligible ChatGPT accounts/workspaces, Gemini Spark, Gemini CLI, Grok, Mistral, and other compatible remote MCP clients can use the same endpoint. Client-side MCP availability and permissions vary by product and plan.
-
-### Is Wellness Project free?
-
-Free Basic is available. Paid Founder Pro and standard Pro plans add analysis capacity and other paid capabilities; current pricing is listed above.
-
-### Is my health data private?
-
-MCP access requires an authenticated OAuth grant and each tool operates on the signed-in user's account. You can revoke connector access when you no longer want a client connected.
+Wellness Project runs the hosted server. This repository contains the public catalog, setup instructions, client configuration and an [offline adapter for Glama](./GLAMA_RELEASE.md). The adapter can list tools for inspection. Only the hosted service can read or change your records.
 
 ## Related
 

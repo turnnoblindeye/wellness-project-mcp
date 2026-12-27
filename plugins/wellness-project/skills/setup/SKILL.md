@@ -18,7 +18,7 @@ returns empty results rather than an error.
 Tell the user to:
 
 1. Create a free account at https://wellnessproject.ai.
-2. Open **Settings → Devices** and connect the sources they want: Apple Health,
+2. Open **Settings → Devices & Integrations** and connect the sources they want: Apple Health,
    Google Health Connect, Fitbit, or Oura.
 
 Manual logging works without any device connected, so a user who only wants to
@@ -36,10 +36,11 @@ become available.
 
 ## Verifying
 
-Call a cheap read tool and check that it returns the user's own data, for
-example `list_workouts` for the last 7 days or `list_body_metrics` for the last
-30 days. An empty result means the account has nothing logged for that range,
-not that the connection failed.
+Check the tool list for `get_training`, `get_health_metrics` and `show_chart`.
+To verify the connection without reading health records, call `get_app_guide`
+with `{"view":"guide","topic":"wearables"}`. If the user asks for recent workouts,
+call `get_training` with `{"view":"workouts"}`. An empty result can mean there
+are no entries in that date range.
 
 ## Troubleshooting
 
@@ -47,8 +48,8 @@ not that the connection failed.
   Restart Claude Code, then re-run `/mcp`.
 - **401 or "Unauthorized"**: the OAuth grant expired or was revoked. Re-run
   `/mcp` and re-authenticate.
-- **Connected but every read is empty**: no health source is connected and
-  nothing has been logged. Return to step 1.
+- **Connected but no records appear**: check the date range, sync status and
+  connected sources in step 1.
 - **Revoking access**: the user can revoke the connection from Wellness Project
   account settings at any time.
 

@@ -1,8 +1,8 @@
 {
   "name": "wellness-project-mcp-glama-adapter",
-  "version": "1.3.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Thin stdio adapter for Glama builds; production MCP remains hosted at https://wellnessproject.ai/api/mcp.",
+  "description": "Offline catalog adapter for the hosted Wellness Project MCP server.",
   "license": "MIT",
   "type": "module",
   "scripts": {
