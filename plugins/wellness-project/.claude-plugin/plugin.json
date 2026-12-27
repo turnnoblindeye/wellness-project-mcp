@@ -1,31 +1,39 @@
 {
   "name": "wellness-project",
   "displayName": "Wellness Project",
-  "version": "1.4.0",
-  "description": "Connect Claude to your health and fitness data. Analyze workouts, sleep, recovery and nutrition, track progress, and log activities.",
+  "version": "2.0.2",
+  "description": "Log meals and workouts, track calories and macros, and chart sleep, recovery and fitness trends from your wearables.",
   "author": {
     "name": "Wellness Project LLC",
-    "url": "https://wellnessproject.ai",
-    "email": "support@wellnessproject.ai"
+    "email": "support@wellnessproject.ai",
+    "url": "https://wellnessproject.ai"
   },
   "homepage": "https://wellnessproject.ai",
-  "icon": "./assets/icon.png",
-  "privacyPolicyUrl": "https://wellnessproject.ai/privacy",
   "repository": "https://github.com/turnnoblindeye/wellness-project-mcp",
   "license": "MIT",
   "keywords": [
     "health",
     "fitness",
+    "workouts",
+    "strength-training",
+    "running",
+    "nutrition",
+    "food-logging",
+    "calories",
+    "macros",
+    "sleep",
+    "recovery",
+    "wearables",
     "apple-health",
+    "health-connect",
+    "garmin",
     "fitbit",
     "oura",
-    "health-connect",
-    "sleep",
-    "nutrition",
-    "workouts",
-    "wearables"
+    "whoop",
+    "strava"
   ],
   "documentationUrl": "https://wellnessproject.ai/integrations/claude",
   "supportUrl": "https://wellnessproject.ai/support",
+  "privacyPolicyUrl": "https://wellnessproject.ai/privacy",
   "termsOfServiceUrl": "https://wellnessproject.ai/terms"
 }

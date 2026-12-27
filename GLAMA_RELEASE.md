@@ -1,22 +1,26 @@
 # Glama release
 
-Wellness Project is a hosted Streamable HTTP MCP at `https://wellnessproject.ai/api/mcp`. This repository remains a public docs/catalog repository; `server.mjs` is only a thin stdio adapter so Glama can build, inspect, score, and deploy the public tool surface without exposing backend implementation code.
+The hosted MCP server runs at `https://wellnessproject.ai/api/mcp`. Glama uses
+the local stdio adapter to inspect the public catalog without a user account.
+The adapter returns [catalog/tools.json](./catalog/tools.json) for `tools/list`
+and directs `tools/call` requests to the hosted server. It makes no network calls.
 
-Open the Glama build page:
+## Before a release
 
-`https://glama.ai/mcp/servers/turnnoblindeye/wellness-project-mcp/admin/dockerfile`
+1. Compare the catalog with `result.tools` from an authorized `tools/list` response on the general endpoint. Use a regular test account. Save only the tool definitions, without the request, headers, credentials or user records.
+2. Check the selector values in [TOOLS.md](./TOOLS.md) and the examples in [README.md](./README.md). Use the same release version in `package.json` and `server.json`. The adapter reads its version from `package.json`.
+3. Run `python scripts/validate_catalog.py` with Python 3 and `jsonschema>=4.23,<5`. Confirm the main branch contains the intended release before syncing Glama.
 
-Use this build spec:
+## Build and publish
 
-- Build steps: `["npm install"]`
-- CMD arguments: `["node", "./server.mjs"]`
-- Environment variables: none
+Open the [Glama build settings](https://glama.ai/mcp/servers/turnnoblindeye/wellness-project-mcp/admin/dockerfile).
 
-Then:
+| Setting | Value |
+|---|---|
+| Build steps | `["npm install"]` |
+| Command | `["node", "./server.mjs"]` |
+| Environment variables | None |
 
-1. Sync Server so Glama checks out current `main` and clear any pinned old commit if shown.
-2. Deploy / Build and wait for the build test to pass.
-3. Make Release / Build & Release.
-4. Publish version `1.3.0` with changelog: `Adds Deep Analysis and syncs the catalog to the current production tool surface (87 tools).`
-
-The adapter serves `catalog/tools.json` locally for `tools/list`, so the release build can be inspected without any credential. It makes no network calls; `tools/call` returns an error pointing at the hosted endpoint, which authenticates each user with OAuth.
+1. Select **Sync Server**. Check that Glama uses the current `main` commit.
+2. Run **Deploy / Build** and wait for the build test to pass.
+3. Choose **Make Release / Build & Release**. Use the version from `package.json` and summarize the changes since the previous release.

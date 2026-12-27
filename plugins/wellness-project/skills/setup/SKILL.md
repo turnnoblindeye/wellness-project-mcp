@@ -1,62 +1,29 @@
 ---
 name: setup
-description: Connect the Wellness Project MCP server. Use when the plugin has just been installed, when the user asks how to connect Wellness Project, Apple Health, Fitbit, Oura, or Health Connect to Claude, or when a wellness-project tool call fails with an authentication or "no data" error.
+description: Help users connect Wellness Project, authorize the remote MCP connector, and troubleshoot missing or unavailable health and fitness data.
 ---
 
 # Connecting Wellness Project
 
-The plugin bundles one remote MCP server, `wellness-project`, pointed at
-`https://wellnessproject.ai/api/mcp`. It needs a Wellness Project account and an
-OAuth authorization before any tool returns data. Walk the user through the two
-steps below in order.
+Use this skill when the user asks for help connecting Wellness Project or troubleshooting missing data. Connecting an account does not give permission to read or change personal records during setup.
 
-## 1. Account and health sources
+## Account and health sources
 
-Tools read only what the user's account already holds, so an empty account
-returns empty results rather than an error.
+Ask the user to sign in to Wellness Project or create an account. In Settings, open Devices and choose a supported source such as Apple Health, Google Health Connect, Fitbit, Garmin, Oura or WHOOP. Availability varies by account and device. Users who log meals or workouts manually can skip this step.
 
-Tell the user to:
+## Authorize the connection
 
-1. Create a free account at https://wellnessproject.ai.
-2. Open **Settings → Devices** and connect the sources they want: Apple Health,
-   Google Health Connect, Fitbit, or Oura.
+In Claude, open connector settings and choose Wellness Project. In Claude Code, select wellness-project in the MCP connection menu. Have the user review the OAuth consent screen and approve access if they want to connect. Never ask them to share sign-in details in chat.
 
-Manual logging works without any device connected, so a user who only wants to
-log workouts and meals by chat can skip step 2.
+## Check the connection
 
-## 2. Authorize the connection
+Check connection status without reading health records whenever possible. If the user requests or explicitly agrees to a data check, use a read-only tool for the smallest useful date range. Only access the data needed for the request. An empty result can mean there are no records for that period.
 
-Run `/mcp`, select **wellness-project**, and choose to authenticate. Claude Code
-registers itself dynamically and opens a browser for the Wellness Project OAuth
-consent screen. No client ID, client secret, API key, or environment variable is
-required.
+- If tools are missing, check that the plugin is enabled and the connector is authorized.
+- If authorization fails, have the user reconnect through OAuth.
+- If records are missing, check the date range and whether the relevant source is syncing.
+- To revoke access, open the connected account settings in Wellness Project.
 
-After the user approves, `/mcp` shows the server as connected and its tools
-become available.
+Do not create, modify or delete records during setup or troubleshooting. If a request is unclear, explain the proposed check and ask for confirmation before continuing.
 
-## Verifying
-
-Call a cheap read tool and check that it returns the user's own data, for
-example `list_workouts` for the last 7 days or `list_body_metrics` for the last
-30 days. An empty result means the account has nothing logged for that range,
-not that the connection failed.
-
-## Troubleshooting
-
-- **Tools missing after install**: MCP servers register when the plugin loads.
-  Restart Claude Code, then re-run `/mcp`.
-- **401 or "Unauthorized"**: the OAuth grant expired or was revoked. Re-run
-  `/mcp` and re-authenticate.
-- **Connected but every read is empty**: no health source is connected and
-  nothing has been logged. Return to step 1.
-- **Revoking access**: the user can revoke the connection from Wellness Project
-  account settings at any time.
-
-## Scope
-
-Every tool is scoped to the signed-in user's own account and enforced by
-row-level security. The catalog of tools is in
-[TOOLS.md](https://github.com/turnnoblindeye/wellness-project-mcp/blob/main/TOOLS.md) and the machine-readable schemas are in
-[catalog/tools.json](https://github.com/turnnoblindeye/wellness-project-mcp/blob/main/catalog/tools.json).
-
-Wellness Project is informational software, not a medical product.
+The plugin listing provides the setup guide, privacy policy and support contact. Wellness Project is for information only and does not provide medical advice.

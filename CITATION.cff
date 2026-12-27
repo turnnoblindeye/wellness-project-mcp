@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: Wellness Project MCP
-message: Hosted MCP server for connected health and fitness data in Claude, ChatGPT, Gemini Spark, Grok, and Mistral.
+message: Hosted MCP server for connected health and fitness data in Claude, ChatGPT, Gemini, Grok, and Mistral.
 type: software
 authors:
   - name: Wellness Project LLC

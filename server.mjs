@@ -27,7 +27,7 @@ const TOOLS = JSON.parse(
 const server = new Server(
   {
     name: 'wellness-project-mcp',
-    version: '1.3.0',
+    version: JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version,
   },
   {
     capabilities: {
