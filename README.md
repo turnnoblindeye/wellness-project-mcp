@@ -1,7 +1,5 @@
 # Wellness Project
 
-![Wellness Project logo](./.claude-plugin/icon.png)
-
 Log meals and workouts in plain English. Ask how your training, nutrition and sleep fit together, then explore your own records with interactive charts in Claude.
 
 ## What you can do
