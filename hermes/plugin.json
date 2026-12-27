@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wellness-project",
+  "version": "1.0.0",
+  "description": "Log meals and workouts, track calories and macros, and compare sleep and recovery with training using your Wellness Project records.",
+  "author": {
+    "name": "Wellness Project LLC",
+    "url": "https://wellnessproject.ai"
+  },
+  "homepage": "https://wellnessproject.ai",
+  "repository": "https://github.com/turnnoblindeye/wellness-project-mcp",
+  "keywords": [
+    "fitness",
+    "nutrition",
+    "food-logging",
+    "workouts",
+    "strength-training",
+    "running",
+    "calories",
+    "macros",
+    "sleep",
+    "recovery",
+    "wearables",
+    "apple-health",
+    "health-connect",
+    "garmin",
+    "fitbit",
+    "oura",
+    "whoop",
+    "mcp"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "wellness-project": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}
