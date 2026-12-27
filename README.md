@@ -13,12 +13,12 @@ Use manual entries or connect sources like Apple Health, Google Health Connect, 
 
 ## Getting started
 
-1. Create or sign in to your account at [Wellness Project](https://wellnessproject.ai).
+1. Sign in to Wellness Project or create an account.
 2. In Wellness Project, connect your preferred data sources under Settings > Devices, or log data manually.
-3. Install this plugin in Claude and authorize the Wellness Project connector when prompted.
+3. In Claude, select Wellness Project in connector settings and review the permissions before connecting.
 4. Ask a question or request a log entry. In Claude Code, use the MCP connection menu to authenticate if needed.
 
-No local server, software installation, API key or client secret is required. The plugin uses the hosted HTTPS MCP server at https://wellnessproject.ai/api/mcp with OAuth authorization.
+The plugin connects to the Wellness Project hosted MCP server over HTTPS using OAuth. No local server is required.
 
 ## Example prompts
 
@@ -37,10 +37,6 @@ The plugin itself contains configuration, an optional setup skill and documentat
 
 Wellness Project offers a free Basic plan and optional paid Pro features. Availability, usage limits and prices depend on your account and platform. See the app for current terms.
 
-- [Claude integration and documentation](https://wellnessproject.ai/integrations/claude)
-- [Support](https://wellnessproject.ai/support) or support@wellnessproject.ai
-- [Privacy policy](https://wellnessproject.ai/privacy)
-- [Terms of service](https://wellnessproject.ai/terms)
-- [Plugin source](https://github.com/turnnoblindeye/wellness-project-mcp/tree/claude-directory)
+For the setup guide, support, privacy policy, terms and source repository, see the links in the plugin listing.
 
 Published by Wellness Project LLC. See LICENSE and NOTICE for licensing details.
