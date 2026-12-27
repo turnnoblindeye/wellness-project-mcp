@@ -46,7 +46,7 @@ If your client supports remote MCP, enter `https://wellnessproject.ai/api/mcp` a
 
 ### Claude Code
 
-Install the plugin to add the hosted server and a guided setup skill.
+Install the plugin to add the hosted server and a guided setup skill. The [Claude directory plugin](https://github.com/turnnoblindeye/wellness-project-mcp/tree/claude-directory) is versioned separately from the server.
 
 ```
 /plugin marketplace add turnnoblindeye/wellness-project-mcp
@@ -119,7 +119,7 @@ See [all chart names and supported ranges](./TOOLS.md#charts-and-cards) or [watc
 
 ## Data sources
 
-- **Mobile health stores** include Apple Health on iOS and Health Connect on Android. Samsung Health can share data through Health Connect.
+- **Mobile health stores** include Apple Health on iOS and Health Connect on Android. Samsung Health can share data through Health Connect. Strava can share workouts through Apple Health.
 - **Wearables and scales** include Fitbit, Oura, Garmin, WHOOP, Withings, Polar, Suunto, Wahoo, COROS, Ultrahuman, Amazfit, Huawei Health and Wyze.
 - **Training and nutrition apps** include Hevy, Liftosaur, Lyfta, Gravl, Intervals.icu, Cronometer, MacrosFirst, Foodnoms and FatSecret.
 

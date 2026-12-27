@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "wellness-project",
-      "description": "Read and log workouts, nutrition, sleep, recovery, body metrics, labs, and goals from Apple Health, Fitbit, Oura, and Health Connect through the hosted Wellness Project MCP server.",
+      "description": "Log meals and workouts, track calories and macros, and chart sleep, recovery and fitness trends from your wearables.",
       "author": {
         "name": "Wellness Project LLC"
       },
