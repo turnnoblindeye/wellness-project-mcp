@@ -84,16 +84,24 @@ confirm they authorized, then continue.
 
 ## Verifying the install
 
-Check `tools/list` first. The public endpoint offers [16 grouped tools](./TOOLS.md).
-If the user wants a sample call, use `get_app_guide` with
-`{"view":"guide","topic":"wearables"}` to verify access without reading health records.
+After authorization, check `tools/list`. The general endpoint offers
+[16 grouped tools](./TOOLS.md). Read-only connections and published plugins
+can have different tools and arguments. Check the connected client’s list
+before trying an example.
 
-For a health overview, use `show_chart` with `{"chart":"health_overview"}`.
-Compatible MCP Apps clients display an interactive card.
+When available, `get_app_guide` with `{"view":"guide","topic":"wearables"}`
+verifies access without reading personal health records. Public
+`resources/list` only shows a static chart page and cannot verify sign-in.
+
+For a requested health overview, `show_chart` accepts `{"chart":"health_overview"}`
+on connections offering that view. The result includes a text summary.
+Compatible clients can [render the card](./TOOLS.md#rendering-an-interactive-chart)
+using the template URI from the same connection.
 
 ## Troubleshooting
 
 - **Transport error** Use Streamable HTTP for the hosted URL.
 - **401 or repeated authorization prompts** Reconnect and approve the OAuth request in a browser.
 - **Missing or outdated tools** Refresh the tool list or restart the client after connecting. A published plugin may expose a smaller selection.
+- **Old or missing chart** Refresh both tools and resources. Check the current template URI and the client’s support for inline cards. The text summary is available without a renderer.
 - **No records** Check the date range and the connected sources in **Settings → Devices & Integrations**.

@@ -106,7 +106,9 @@ If your client still shows separate tools for individual actions, refresh the co
 
 ### Charts and cards
 
-The `show_chart` tool provides 15 views through the `chart` argument. Clients that support MCP Apps can display them inline.
+The general endpoint offers 15 views through `show_chart`. Set `chart` to choose a view. Each result includes a text summary. Clients with MCP Apps support can display an interactive card using the same template for all views. The artwork is embedded in the card, so it needs no separate image request.
+
+A client can offer a smaller selection. Check the `chart` values in its current `tools/list` response. A read-only connection can show charts without granting permission to change records.
 
 | Ask | Arguments for `show_chart` |
 |---|---|

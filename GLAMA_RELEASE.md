@@ -3,11 +3,11 @@
 The hosted MCP server runs at `https://wellnessproject.ai/api/mcp`. Glama uses
 the local stdio adapter to inspect the public catalog without a user account.
 The adapter returns [catalog/tools.json](./catalog/tools.json) for `tools/list`
-and directs `tools/call` requests to the hosted server. It makes no network calls.
+and directs `tools/call` requests to the hosted server. It makes no network calls. UI template bindings and chart resources are available on the hosted connection only.
 
 ## Before a release
 
-1. Compare the catalog with `result.tools` from an authorized `tools/list` response on the general endpoint. Use a regular test account. Save only the tool definitions, without the request, headers, credentials or user records.
+1. Compare the catalog with `result.tools` from an authorized `tools/list` response on the general endpoint. Use a regular test account. Compare names, descriptions, annotations and input and output schemas. Exclude host-specific `_meta`, request headers, credentials and user records.
 2. Check the selector values in [TOOLS.md](./TOOLS.md) and the examples in [README.md](./README.md). Use the same release version in `package.json` and `server.json`. The adapter reads its version from `package.json`.
 3. Run `python scripts/validate_catalog.py` with Python 3 and `jsonschema>=4.23,<5`. Confirm the main branch contains the intended release before syncing Glama.
 
