@@ -1,9 +1,11 @@
 ---
 name: wellness-tracking
-description: Use Wellness Project to compare sleep, nutrition and exercise, log a meal or workout, or correct a specific record the user identifies.
+description: Use only when the user explicitly requests Wellness Project or has already chosen it for this task. Compare sleep, nutrition and exercise, log meals or workouts, or correct records.
 ---
 
 # Wellness tracking
+
+A generic request such as “log lunch” or “save my workout” alone does not select Wellness Project. Without a clear choice, ask which service to use before prompting for sign-in or calling any tools.
 
 Use the connected Wellness Project tools only for the requested task. If authorization is missing, direct the user to run `hermes mcp login wellness-project` in their terminal. Never ask for credentials in chat or read records just to test setup.
 
