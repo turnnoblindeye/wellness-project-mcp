@@ -34,7 +34,17 @@ See [catalog/tools.json](./catalog/tools.json) for the exact input and output sc
 
 ## Charts and cards
 
-Call `show_chart` with a `chart` value from the table above. Trend views accept a `range` of `7d`, `30d`, `90d` or `1y`. For a single workout, night or day of meals, use `date` in `YYYY-MM-DD` format. The client controls how it displays the result.
+Call `show_chart` with a `chart` value from the table above. Trend views accept a `range` of `7d`, `30d`, `90d` or `1y`. For a single workout, night or day of meals, use `date` in `YYYY-MM-DD` format. A successful result includes a text summary. Clients can show that summary even if they cannot display the interactive card.
+
+### Rendering an interactive chart
+
+1. Check `show_chart.inputSchema.properties.chart.enum` on the connected server. It lists the available views for that client.
+2. For MCP Apps, read the URI in the tool’s `_meta.ui.resourceUri` with `resources/read`. The self-contained `text/html;profile=mcp-app` page embeds the JavaScript, styles and SVG artwork. A Skybridge host can use `openai/outputTemplate` when offered. That version loads a same-origin script.
+3. Pass the structured tool result to the template. The data selects the view. A range change calls `show_chart` again with the new range.
+
+A single template supports many views. Public resource discovery exposes only the inline page and contains no user records. Reading data requires authorization. Older template URIs can still resolve for clients with cached lists. New code should use the current tool metadata.
+
+### Chart examples
 
 | Request | Arguments |
 |---|---|
@@ -45,9 +55,9 @@ Call `show_chart` with a `chart` value from the table above. Trend views accept 
 
 ## Updating a client
 
-Refresh `tools/list` after reconnecting. Replace calls that used one name per operation with the grouped name and its selector. For instance, request `get_health_metrics` with `{"dataset":"sleep"}` to read sleep records, or `show_chart` with `{"chart":"sleep_trend"}` to plot them.
+Refresh `tools/list` and `resources/list` after reconnecting. Cache templates by the full URI, including its version. Replace calls that used one name per operation with the grouped name and its selector. For instance, request `get_health_metrics` with `{"dataset":"sleep"}` to read sleep records, or `show_chart` with `{"chart":"sleep_trend"}` to plot them.
 
-To verify authorization without opening health records, request a section of the app guide.
+On a connection that offers `get_app_guide`, a guide request verifies authorization without opening health records.
 
 ```json
 {
